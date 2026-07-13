@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Style - Contact</title>
+    <link rel="stylesheet" href="Style header and footer.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      .contact-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+
+      .contact-page h1 {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #111;
+      }
+
+      .contact-page .subtitle {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 3rem;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      @media (max-width: 700px) {
+        .contact-grid { grid-template-columns: 1fr; }
+      }
+
+      .contact-form-card {
+        background: #fff;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 2rem;
+      }
+
+      .contact-form-card h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #111;
+      }
+
+      .form-group { margin-bottom: 1rem; }
+
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 6px;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 0.5px solid #d0d0d0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        color: #111;
+        background: #fafafa;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: #111;
+        background: #fff;
+      }
+
+      .form-group textarea { resize: vertical; min-height: 120px; }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 1.25rem;
+        transition: opacity 0.2s;
+      }
+
+      .submit-btn:hover { opacity: 0.85; }
+
+      .info-col { display: flex; flex-direction: column; gap: 12px; }
+
+      .info-card {
+        background: #fff;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #f0f4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .info-icon i { font-size: 20px; color: #3a6be0; }
+
+      .info-card-label {
+        font-size: 11px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 3px;
+      }
+
+      .info-card-value { font-size: 14px; font-weight: 500; color: #111; }
+      .info-card-sub { font-size: 12px; color: #888; margin-top: 2px; }
+
+      .map-placeholder {
+        background: #f5f5f5;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #aaa;
+        font-size: 13px;
+        flex: 1;
+      }
+
+      .map-placeholder i { font-size: 28px; color: #ccc; }
+
+      /* ── Contact Bar ── */
+      .contact-bar-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem 3rem;
+      }
+
+      .contact-bar {
+        background: #fff;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .bar-top {
+        background: #111;
+        padding: 2rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .bar-top h2 { color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+      .bar-top p { color: #aaa; font-size: 14px; }
+
+      .social-icons { display: flex; gap: 10px; }
+
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        border: 0.5px solid #333;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      .social-btn:hover { background: #222; border-color: #555; }
+
+      .bar-body {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        border-top: 0.5px solid #e0e0e0;
+      }
+
+      .bar-item {
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        border-right: 0.5px solid #e0e0e0;
+      }
+
+      .bar-item:last-child { border-right: none; }
+
+      .bar-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #f0f4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .bar-icon i { font-size: 18px; color: #3a6be0; }
+
+      .bar-item-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+      .bar-item-value { font-size: 13px; color: #111; font-weight: 500; }
+      .bar-item-sub { font-size: 12px; color: #888; margin-top: 1px; }
+
+      .bar-bottom {
+        border-top: 0.5px solid #e0e0e0;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .bar-bottom p { font-size: 13px; color: #aaa; }
+      .bar-links { display: flex; gap: 16px; }
+      .bar-links a { font-size: 13px; color: #666; text-decoration: none; }
+      .bar-links a:hover { color: #111; }
+
+      /* ── Toast ── */
+      #toast {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        background: #111;
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        transform: translateY(80px);
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+
+      #toast.show { transform: translateY(0); opacity: 1; }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <a href="Index.html">
+        <img src="images/003-nike-logos-converse-black.avif" class="logo" alt="Prime Style Logo" />
+      </a>
+      <nav>
+        <ul class="navheader">
+          <li><a href="Index.html">Home</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a class="active" href="Contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="contact-page">
+      <h1>Contact us</h1>
+      <p class="subtitle">Have a question or need help? We'd love to hear from you.</p>
+
+      <div class="contact-grid">
+
+        <!-- LEFT: Form -->
+        <div class="contact-form-card">
+          <h2>Send us a message</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name</label>
+              <input type="text" id="fname" placeholder="Dara" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" placeholder="Chan" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">Select a topic</option>
+              <option>Order inquiry</option>
+              <option>Returns & refunds</option>
+              <option>Product question</option>
+              <option>Shipping</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us how we can help…"></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="sendForm()">
+            <i class="ti ti-send" aria-hidden="true"></i>
+            Send message
+          </button>
+        </div>
+
+        <!-- RIGHT: Info cards -->
+        <div class="info-col">
+          <div class="info-card">
+            <div class="info-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+            <div>
+              <div class="info-card-label">Email</div>
+              <div class="info-card-value">Prime@primestyle.com</div>
+              <div class="info-card-sub">Reply within 24 hours</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+            <div>
+              <div class="info-card-label">Phone</div>
+              <div class="info-card-value">+855 23 000 000</div>
+              <div class="info-card-sub">Mon – Fri, 9 am – 6 pm</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+            <div>
+              <div class="info-card-label">Location</div>
+              <div class="info-card-value">Phnom Penh, Cambodia</div>
+              <div class="info-card-sub">Headquarters</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+            <div>
+              <div class="info-card-label">Business hours</div>
+              <div class="info-card-value">Mon – Fri: 9 am – 6 pm</div>
+              <div class="info-card-sub">Sat: 9 am – 1 pm · Sun: closed</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+<footer>
+  <div class="container-footer">
+    <div class="box0">
+      <h1>Download our app</h1>
+      <p>download app for Ios and Andirod mobile</p>
+    </div>
+    <div class="box1">
+      <a href="Index.html"
+        ><img
+          src="images/004-nike-logos-converse-white.avif"
+          class="logof"
+          alt="logof"
+      /></a>
+      <p>Cool and the Best for stlye and fashion</p>
+    </div>
+    <div class="box2">
+      <h3>Follow Us</h3>
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Youtube</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="box3">
+      <h3>Get Help</h3>
+      <a href="#"><img src="" alt="" />Email: Prime@primes
+      <a href="About.html">About</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Company</a>
+      <a href="#">License</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Product Facts</a>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

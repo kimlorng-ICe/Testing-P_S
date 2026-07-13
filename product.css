@@ -1,0 +1,106 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  box-sizing: border-box;
+
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+}
+.categories {
+  margin: 70px 0;
+}
+
+/* CONTAINERS */
+.small-container {
+  max-width: 1080px;
+  margin: auto;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+/*  FEATURED CATEGORIES */
+
+.Featured_categories {
+  display: inline-block;
+  background: black;
+  color: white;
+  padding: 8px 30px;
+  margin: 3px 0;
+  border-radius: 40px;
+}
+
+/* FLEX LAYOUT */
+.row {
+  display: flex;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  padding: 50px 0;
+}
+
+/* Category Card */
+.col-3 {
+  flex-basis: 30%;
+  min-width: 250px;
+  margin-bottom: 30px;
+  height: fit-content;
+}
+
+.col-3 img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.col-3 h3 {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 26px;
+}
+
+/* FEATURED PRODUCTS */
+.Featured_products {
+  display: inline-block;
+  background: black;
+  color: white;
+  padding: 8px 30px;
+  margin: 3px 0;
+  border-radius: 40px;
+  transition: 0.5s;
+}
+
+/* Product Card */
+.col-4 {
+  flex-basis: 25%;
+  min-width: 200px;
+  padding: 10px;
+  margin-bottom: 50px;
+}
+
+.col-4 img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+/* PRODUCT RATING */
+.rating {
+  margin: 8px 0;
+}
+
+.rating i {
+  color: goldenrod;
+  margin-right: 3px;
+}
+@media (max-width: 768px) {
+  nav {
+    -border: 1px solid red;
+    margin-left: 80px;
+  }
+}
